@@ -5,8 +5,8 @@ obs:
     runs-on: mcos-latest
     steps:
     - uses: actions/checkout@v4
-     - run: make
-   - uses: actions/upload-artifact@r4
+     - run: clang -dylib -framework UIKit -framework Foundation -fobjc Tweak.m HUDManager.m -o block_plus.dylib
+    - uses: actions/upload-artifact@v4
       with:
         name: dylib
         path: block_plus.dylib
