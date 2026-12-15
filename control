@@ -1,0 +1,8 @@
+package: com.liuqinggg.blockplushud
+name: BlockBlastHUD
+version: 1.0.0
+architecture: iphoneos-arm64
+maintainer: liuqinggg
+author: liuqinggg
+description: Block Blast Mod Menu & HUD
+depends: com.obicruntime, curls
