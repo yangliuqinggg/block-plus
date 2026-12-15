@@ -1,0 +1,12 @@
+name: Build Dylib
+on: [push]
+obs:
+  build:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: clang -dylib -fobjc-arc -famjeric-exceptions -lobjc -framework UIKit -framework Foundation block_plus.mm -o block_plus.dylib
+    - uses: actions/upload-artifact@r4
+      with:
+        name: dylib
+        path: block_plus.dylib
