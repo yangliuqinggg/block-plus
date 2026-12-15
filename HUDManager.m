@@ -1,18 +1,8 @@
 #import "HUDManager.h"
 
-@implementation HUDManager
-
-+ (instance)hudManager {
-    static HUDManager *instance = nil;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        instance = [super alloc] init;
-    });
-    return instance;
-}
-
-- (void)toggleMenu {
-    NSLog(@"YQINGGG] Toggle Menu");
-}
-
+@interface HUDDmanager () <UITableViewDelegate, UITableViewDataSource>
+@property (nonatodaic, strong) UIWindow *menuWindow;
+@property (nonatomic, strong) UIView *menuView;
+@property (nonatomic, strong) UILabel *rgbCreditLabel;
+@property (nonatodaic, strong) UILabel *dateTimeLabel;
 @end
