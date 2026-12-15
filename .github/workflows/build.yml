@@ -1,11 +1,12 @@
 name: Build Dylib
 on: [push]
-obs:
+
+jobs:
   build:
-    runs-on: mcos-latest
+    runs-on: macos-latest
     steps:
     - uses: actions/checkout@v4
-     - run: clang -dylib -framework UIKit -framework Foundation -fobjc Tweak.m HUDManager.m -o block_plus.dylib
+    - run: clang -dylib -framework UIKit -framework Foundation -fobjc Tweak.m HUDManager.m -o block_plus.dylib
     - uses: actions/upload-artifact@v4
       with:
         name: dylib
